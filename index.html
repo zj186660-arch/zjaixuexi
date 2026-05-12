@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>JZ Science Studio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:#050816;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* ===== 星空背景 ===== */
+
+.bg{
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(circle at 20% 20%, rgba(0,119,255,0.18), transparent 25%),
+    radial-gradient(circle at 80% 30%, rgba(140,0,255,0.16), transparent 30%),
+    radial-gradient(circle at 50% 80%, rgba(0,255,180,0.08), transparent 30%),
+    #050816;
+    z-index:-2;
+}
+
+.grid{
+    position:fixed;
+    inset:0;
+    background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size:40px 40px;
+    mask-image:linear-gradient(to bottom, rgba(255,255,255,1), transparent);
+    z-index:-1;
+}
+
+/* ===== 导航 ===== */
+
+header{
+    width:100%;
+    padding:28px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:fixed;
+    top:0;
+    backdrop-filter:blur(18px);
+    background:rgba(5,8,22,0.45);
+    border-bottom:1px solid rgba(255,255,255,0.05);
+    z-index:100;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:700;
+    letter-spacing:1px;
+}
+
+.logo span{
+    color:#5da9ff;
+}
+
+nav a{
+    color:#9fb4d6;
+    text-decoration:none;
+    margin-left:28px;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:white;
+}
+
+/* ===== HERO ===== */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:0 8%;
+}
+
+.hero-inner{
+    display:grid;
+    grid-template-columns:1.2fr 0.8fr;
+    gap:60px;
+    align-items:center;
+    width:100%;
+}
+
+.tag{
+    display:inline-block;
+    padding:10px 18px;
+    border-radius:999px;
+    background:rgba(93,169,255,0.12);
+    color:#84beff;
+    border:1px solid rgba(93,169,255,0.25);
+    margin-bottom:28px;
+    font-size:14px;
+}
+
+.hero h1{
+    font-size:72px;
+    line-height:1.05;
+    margin-bottom:28px;
+    font-weight:700;
+}
+
+.gradient{
+    background:linear-gradient(to right,#5da9ff,#9f7bff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero p{
+    color:#97a9c7;
+    line-height:1.9;
+    font-size:18px;
+    max-width:720px;
+}
+
+.buttons{
+    margin-top:40px;
+    display:flex;
+    gap:18px;
+}
+
+.btn{
+    padding:16px 28px;
+    border-radius:14px;
+    text-decoration:none;
+    transition:0.35s;
+    font-weight:600;
+}
+
+.btn-primary{
+    background:linear-gradient(135deg,#5da9ff,#7c5cff);
+    color:white;
+    box-shadow:0 10px 35px rgba(93,169,255,0.35);
+}
+
+.btn-primary:hover{
+    transform:translateY(-3px);
+}
+
+.btn-secondary{
+    border:1px solid rgba(255,255,255,0.12);
+    color:white;
+    background:rgba(255,255,255,0.04);
+}
+
+.btn-secondary:hover{
+    background:rgba(255,255,255,0.08);
+}
+
+/* ===== 右侧浮动卡片 ===== */
+
+.hero-card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    backdrop-filter:blur(24px);
+    border-radius:28px;
+    padding:32px;
+    box-shadow:0 0 60px rgba(93,169,255,0.12);
+    animation:float 6s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0px);}
+    50%{transform:translateY(-12px);}
+    100%{transform:translateY(0px);}
+}
+
+.hero-card h3{
+    font-size:24px;
+    margin-bottom:22px;
+}
+
+.metric{
+    margin-bottom:24px;
+}
+
+.metric span{
+    display:block;
+    color:#5da9ff;
+    font-size:34px;
+    font-weight:700;
+}
+
+.metric p{
+    color:#8ea5ca;
+    margin-top:6px;
+}
+
+/* ===== SECTION ===== */
+
+.section{
+    padding:120px 8%;
+}
+
+.section-title{
+    font-size:48px;
+    margin-bottom:18px;
+}
+
+.section-sub{
+    color:#8ea5ca;
+    max-width:760px;
+    line-height:1.8;
+    margin-bottom:60px;
+}
+
+/* ===== 卡片 ===== */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:28px;
+}
+
+.card{
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.06);
+    border-radius:26px;
+    padding:32px;
+    transition:0.4s;
+    position:relative;
+    overflow:hidden;
+}
+
+.card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(135deg, rgba(93,169,255,0.14), transparent);
+    opacity:0;
+    transition:0.4s;
+}
+
+.card:hover::before{
+    opacity:1;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    border-color:rgba(93,169,255,0.3);
+}
+
+.icon{
+    font-size:42px;
+    margin-bottom:22px;
+}
+
+.card h3{
+    margin-bottom:18px;
+    font-size:24px;
+}
+
+.card p{
+    color:#8ea5ca;
+    line-height:1.8;
+}
+
+/* ===== 成绩案例 ===== */
+
+.case{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:linear-gradient(135deg, rgba(93,169,255,0.08), rgba(124,92,255,0.08));
+}
+
+.score{
+    font-size:62px;
+    font-weight:700;
+    color:#5da9ff;
+}
+
+/* ===== footer ===== */
+
+footer{
+    padding:60px 8%;
+    text-align:center;
+    color:#7184a6;
+    border-top:1px solid rgba(255,255,255,0.05);
+}
+
+/* ===== 响应式 ===== */
+
+@media(max-width:980px){
+
+.hero-inner{
+    grid-template-columns:1fr;
+}
+
+.hero h1{
+    font-size:52px;
+}
+
+.section-title{
+    font-size:40px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div class="grid"></div>
+
+<header>
+    <div class="logo">JZ <span>SCIENCE</span></div>
+
+    <nav>
+        <a href="#courses">课程体系</a>
+        <a href="#cases">成长案例</a>
+        <a href="#about">关于</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-inner">
+
+<div>
+
+<div class="tag">
+浙江初中科学 · AI结构化学习系统
+</div>
+
+<h1>
+让科学学习<br>
+从“死记”进入<span class="gradient">理解驱动</span>
+</h1>
+
+<p>
+基于浙江初中科学体系，融合物理推导、化学机制、生物结构与工程化思维，
+构建面向未来的科学学习模型。
+不仅关注分数，更重建学生的逻辑能力、理解能力与长期学习能力。
+</p>
+
+<div class="buttons">
+<a href="#" class="btn btn-primary">进入学习系统</a>
+<a href="#" class="btn btn-secondary">查看课程体系</a>
+</div>
+
+</div>
+
+<div class="hero-card">
+
+<h3>学习引擎状态</h3>
+
+<div class="metric">
+<span>4</span>
+<p>科学模块已接入</p>
+</div>
+
+<div class="metric">
+<span>AI</span>
+<p>智能教学结构分析</p>
+</div>
+
+<div class="metric">
+<span>∞</span>
+<p>知识迁移与长期成长模型</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- 课程 -->
+
+<section class="section" id="courses">
+
+<h2 class="section-title">
+课程体系
+</h2>
+
+<p class="section-sub">
+通过结构化教学方式，把“会做题”升级为“理解世界运行规律”。
+课程强调推理、模型建立与知识迁移能力。
+</p>
+
+<div class="cards">
+
+<div class="card">
+<div class="icon">🔬</div>
+<h3>物理系统</h3>
+<p>
+力学、电学、光学、能量转换、运动模型。
+从公式记忆升级为真实世界规律理解。
+</p>
+</div>
+
+<div class="card">
+<div class="icon">⚗️</div>
+<h3>化学系统</h3>
+<p>
+微观粒子、反应本质、离子机制、电解模型。
+让化学从“背方程式”变成结构理解。
+</p>
+</div>
+
+<div class="card">
+<div class="icon">🧬</div>
+<h3>生命科学</h3>
+<p>
+细胞、生态、遗传、人体系统。
+建立生物层级与动态系统认知。
+</p>
+</div>
+
+<div class="card">
+<div class="icon">🌍</div>
+<h3>地球科学</h3>
+<p>
+宇宙、地质、大气循环与地球结构。
+帮助学生建立宏观科学视角。
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- 案例 -->
+
+<section class="section" id="cases">
+
+<h2 class="section-title">
+成长案例
+</h2>
+
+<p class="section-sub">
+真正有效的教学，不只是短期提分，而是帮助学生建立稳定、可持续的认知结构。
+</p>
+
+<div class="cards">
+
+<div class="card case">
+<div>
+<h3>科学成绩提升</h3>
+<p>
+长期处于80-90分区间，通过系统化结构学习，
+逐渐建立理解能力与知识迁移能力。
+</p>
+</div>
+
+<div class="score">
+90 → 130
+</div>
+</div>
+
+<div class="card case">
+<div>
+<h3>学习状态改变</h3>
+<p>
+从“害怕出错、不敢表达”，逐渐转向主动推理、
+主动分析与课堂表达。
+</p>
+</div>
+
+<div class="score">
+Confidence ↑
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- about -->
+
+<section class="section" id="about">
+
+<h2 class="section-title">
+关于系统
+</h2>
+
+<p class="section-sub">
+JZ Science 并非传统题海模式，
+而是尝试构建一个融合 AI、结构化教学与工程思维的科学学习平台。
+目标不仅是应对考试，更是培养长期学习能力。
+</p>
+
+</section>
+
+<footer>
+
+JZ SCIENCE SYSTEM © 2026  
+Structured Learning · Scientific Thinking · Future Intelligence
+
+</footer>
+
+</body>
+</html>
